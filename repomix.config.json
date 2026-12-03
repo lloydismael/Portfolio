@@ -1,0 +1,87 @@
+{
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
+  "input": {
+    "maxFileSize": 20000000
+  },
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "filePathStyle": "target-relative",
+    "parsableStyle": false,
+    "headerText": "# LLM Context Pack — Lloyd Ismael Portfolio\n\nA Python/Jinja2 static portfolio site (no JS framework, no bundler) deployed to Azure Static Web Apps, with a Python Azure Functions contact API.\n\nHOW TO READ THIS FILE\n1. `<instruction>` near the end: a 14-section project guide covering architecture, data model, build pipeline, template contract, JavaScript/CSS behaviour, API contract, deployment, conventions, and common edit recipes. Read that first.\n2. `<directory_structure>`: every packed path.\n3. `<files>`: full source, sorted by Git change count (least-changed first).\n4. `<git_logs>`: recent commits for history and intent.\n\nEXCLUDED ON PURPOSE: generated `public/`, `.git`, `.venv`, `__pycache__`, `api/local.settings.json` (local secret), `.github/prompts/**` (unrelated 4.4 MB AI design-skill library), and binary raster/font assets (PNG/ICO/WOFF). Bundled icon SVGs are included; treat them as artwork, not logic.",
+    "instructionFilePath": ".repomix/instructions.md",
+    "fileSummary": true,
+    "directoryStructure": true,
+    "files": true,
+    "removeComments": false,
+    "removeEmptyLines": false,
+    "compress": false,
+    "topFilesLength": 15,
+    "showLineNumbers": false,
+    "truncateBase64": true,
+    "copyToClipboard": false,
+    "includeEmptyDirectories": false,
+    "includeFullDirectoryStructure": false,
+    "tokenCountTree": true,
+    "git": {
+      "sortByChanges": true,
+      "sortByChangesMaxCommits": 100,
+      "includeDiffs": false,
+      "includeLogs": true,
+      "includeLogsCount": 14
+    }
+  },
+  "include": [
+    "README.md",
+    "build.py",
+    "data.py",
+    "_make_favicon.py",
+    "requirements.txt",
+    ".gitignore",
+    "staticwebapp.config.json",
+    "templates/**/*.j2",
+    "static/css/**/*.css",
+    "static/js/**/*.js",
+    "static/site.webmanifest",
+    "static/img/*.svg",
+    "api/host.json",
+    "api/requirements.txt",
+    "api/contact/**",
+    ".github/workflows/*.yml"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "useDotIgnore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      ".git/**",
+      ".venv/**",
+      "venv/**",
+      "node_modules/**",
+      "**/__pycache__/**",
+      "public/**",
+      "api/local.settings.json",
+      ".github/prompts/**",
+      ".repomix/instructions.md",
+      "repomix-output.xml",
+      "repomix-output.md",
+      "**/*.png",
+      "**/*.jpg",
+      "**/*.jpeg",
+      "**/*.gif",
+      "**/*.webp",
+      "**/*.ico",
+      "**/*.woff",
+      "**/*.woff2",
+      "**/*.ttf",
+      "**/*.pdf",
+      "**/*.zip"
+    ]
+  },
+  "security": {
+    "enableSecurityCheck": true
+  },
+  "tokenCount": {
+    "encoding": "o200k_base"
+  }
+}
