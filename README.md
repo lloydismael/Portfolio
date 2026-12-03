@@ -4,8 +4,32 @@ A professional portfolio **written in Python** (Jinja2 static-site generator) an
 architected for **Azure Static Web Apps**, with a **Python Azure Functions** API for the
 contact form.
 
+## Design — "Control Plane" (Dec 2026 redesign)
+An editorial, ops-console look: Bricolage Grotesque display type, Instrument Serif
+accents, JetBrains Mono labels, ink/paper palette with Azure-blue + signal-lime accents.
+
+| Interaction | Where | Code |
+|---|---|---|
+| Boot sequence (once per session, skippable) | page load | `runBoot()` |
+| Interactive cloud-topology canvas (follows the cursor) | hero | `initCanvas()` |
+| Per-letter name reveal, typewriter roles, decoding stat counters | hero | `splitChars()`, `initTyper()`, `initCounters()` |
+| 3D-tilt "access badge" profile card | hero | `[data-tilt]` |
+| Skill marquee that speeds up with scroll velocity | below hero | `initMarquee()` |
+| Scroll-scrubbed bio (words light up as you read) | About | `[data-scrub]` |
+| Filterable stack + credentials grids | Stack, Credentials | `initFilters()` |
+| Pinned horizontal project gallery with live screenshots | Work | `initH()`, `initPreviews()` |
+| Self-drawing process rail | How I work | scroll loop |
+| Animated FAQ accordion | FAQ | `initFaq()` |
+| Floating-label form, copy-to-clipboard + toast | Contact | `initForm()`, `copy()` |
+| Command palette — **Ctrl/⌘ K** or **/**; **T** toggles theme | global | `initPalette()` |
+| Custom cursor, magnetic buttons, pointer spotlight borders | global (mouse only) | `initCursor()`, `initPointerFx()` |
+| Hide-on-scroll nav with sliding pill, progress bar, back-to-top ring | global | `initNav()`, `onScroll()` |
+
+All motion is disabled under `prefers-reduced-motion`; touch devices get the
+simplified layout (no cursor, no pinning).
+
 ## Features
-- ✨ Liquid-glass, professional design with **light/dark mode** (remembers your choice)
+- ✨ "Control Plane" design with **light/dark mode** (follows the OS until you choose)
 - 🧩 **Official technology icons** (Devicon + bundled SVGs) across skills, certs & education
 - 📈 Live **GitHub activity** for [`lloydismael`](https://github.com/lloydismael) (contribution graph + stats, theme-synced)
 - 🗂️ **Projects**: Request Hub, Azure CSP Calculator, Learning Development Portal, Puto Copy, Seller Development Request Form, PesoPath

@@ -8,7 +8,7 @@ Web Apps serves (app_location output).
 
 Usage:
     python build.py            # build once
-    python build.py --serve    # build, then serve locally at http://localhost:8000
+    python build.py --serve    # build, then serve locally at http://localhost:8005
 """
 import argparse
 import datetime as _dt
@@ -61,6 +61,12 @@ def shot_fallback(url: str, w: int = 1280, h: int = 860) -> str:
     u = quote(url, safe="")
     return (f"https://api.microlink.io/?url={u}&screenshot=true&meta=false"
             f"&embed=screenshot.url&viewport.width={w}&viewport.height={h}")
+
+
+def host_of(url: str) -> str:
+    """Bare hostname for display in the project browser bar (e.g. pesopath.clouditechsolution.com)."""
+    from urllib.parse import urlparse
+    return (urlparse(url).netloc or url).removeprefix("www.")
 
 
 def _canonical() -> str:
@@ -218,6 +224,7 @@ def build() -> None:
     env.globals["shot_fallback"] = shot_fallback
     env.globals["favicon_url"] = favicon_url
     env.globals["favicon_fallback"] = favicon_fallback
+    env.filters["host"] = host_of
     env.globals["icon_fallback"] = lambda key: icon_url(
         getattr(data, "ICON_FALLBACK", {}).get(key, "credential"))
 
@@ -232,6 +239,7 @@ def build() -> None:
         skills=data.SKILLS,
         projects=data.PROJECTS,
         certifications=data.CERTIFICATIONS,
+        cert_filters=getattr(data, "CERT_FILTERS", []),
         education=data.EDUCATION,
         consulting=data.CONSULTING,
         how_i_work=data.HOW_I_WORK,

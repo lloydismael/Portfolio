@@ -96,7 +96,7 @@ AVATAR = {
 PROFILE = {
     "name": "Lloyd Christian M. Ismael",
     "initials": "LI",
-    "role": "Solution Architech",
+    "role": "Azure Solutions Architect",
     "hero_title": "Azure Solutions Architect Expert",
     "tagline": "I build and operate cloud-native platforms on Azure, from CSP billing tools "
                "to containerized web apps, with a bias for automation, clean delivery and cost efficiency.",
@@ -110,9 +110,20 @@ PROFILE = {
         "I help founders, IT teams and Microsoft partners, in Makati and remotely, stand up "
         "Azure platforms, automate delivery, and keep production operations and billing under control."
     ),
+    # Rotating phrases in the hero ("I build ...").
+    "roles": [
+        "Azure landing zones",
+        "CI/CD pipelines",
+        "CSP billing tools",
+        "containerized web apps",
+        "AI-powered workflows",
+    ],
+    # Short chips on the hero ID card.
+    "chips": ["Azure", "DevOps", "Python", "Docker", "CSP Partner"],
+    "response_time": "Within one business day",
     "stats": [
         {"value": "9+",  "label": "Years in IT & Cloud"},
-        {"value": "4",   "label": "Platforms shipped"},
+        {"value": "6",   "label": "Platforms shipped"},
         {"value": "CSP", "label": "Microsoft Partner"},
         {"value": "24/7","label": "Automated pipelines"},
     ],
@@ -243,32 +254,39 @@ PROJECTS = [
 # (AZ-400 prep) is filled in. Paste your real list — Microsoft, non-Microsoft, and
 # Microsoft Applied Skills — replacing the examples below, then run `python build.py`.
 # =============================================================================
+# Filter tabs for the credentials grid (key must match each item's "category").
+CERT_FILTERS = [
+    {"key": "microsoft", "label": "Microsoft"},
+    {"key": "linux",     "label": "Linux Foundation"},
+    {"key": "industry",  "label": "Industry"},
+]
+
 CERTIFICATIONS = [
-    {"name": "Azure Solutions Architect Expert", "issuer": "Microsoft Certified",
+    {"name": "Azure Solutions Architect Expert", "issuer": "Microsoft Certified", "category": "microsoft",
      "badge": "AZ-305", "icon": "ms_az305"},
-    {"name": "Azure Administrator Associate", "issuer": "Microsoft Certified",
+    {"name": "Azure Administrator Associate", "issuer": "Microsoft Certified", "category": "microsoft",
      "badge": "AZ-104", "icon": "ms_az104"},
-    {"name": "Azure Fundamentals", "issuer": "Microsoft Certified",
+    {"name": "Azure Fundamentals", "issuer": "Microsoft Certified", "category": "microsoft",
      "badge": "AZ-900", "icon": "ms_az900"},
-    {"name": "Google IT Support Professional Certificate", "issuer": "Google",
+    {"name": "Google IT Support Professional Certificate", "issuer": "Google", "category": "industry",
      "badge": "Professional Certificate", "icon": "google"},
-    {"name": "GitHub Foundations", "issuer": "GitHub",
+    {"name": "GitHub Foundations", "issuer": "GitHub", "category": "industry",
      "badge": "Foundations", "icon": "github"},
-    {"name": "Azure Container Apps in Action", "issuer": "Microsoft Applied Skills",
+    {"name": "Azure Container Apps in Action", "issuer": "Microsoft Applied Skills", "category": "microsoft",
      "badge": "Applied Skills", "icon": "azure"},
-    {"name": "Building Clouds with Fabric Warehouses", "issuer": "Microsoft Applied Skills",
+    {"name": "Building Clouds with Fabric Warehouses", "issuer": "Microsoft Applied Skills", "category": "microsoft",
      "badge": "Applied Skills", "icon": "fabric"},
-    {"name": "Jenkins", "issuer": "The Linux Foundation",
+    {"name": "Jenkins", "issuer": "The Linux Foundation", "category": "linux",
      "badge": "LFS167", "icon": "jenkins"},
-    {"name": "Kubernetes", "issuer": "The Linux Foundation",
+    {"name": "Kubernetes", "issuer": "The Linux Foundation", "category": "linux",
      "badge": "LFS158", "icon": "kubernetes_cert"},
-    {"name": "GitOps", "issuer": "The Linux Foundation",
+    {"name": "GitOps", "issuer": "The Linux Foundation", "category": "linux",
      "badge": "LFS169", "icon": "gitops"},
-    {"name": "CompTIA A+", "issuer": "CompTIA · IBM",
+    {"name": "CompTIA A+", "issuer": "CompTIA · IBM", "category": "industry",
      "badge": "A+", "icon": "comptia"},
-    {"name": "ITIL 4 Foundation", "issuer": "AXELOS",
+    {"name": "ITIL 4 Foundation", "issuer": "AXELOS", "category": "industry",
      "badge": "ITIL 4", "icon": "itil"},
-    {"name": "TESDA National Certificate II", "issuer": "TESDA",
+    {"name": "TESDA National Certificate II", "issuer": "TESDA", "category": "industry",
      "badge": "NC II", "icon": "tesda"},
 ]
 
@@ -385,6 +403,6 @@ SITE = {
     "site_name": "Lloyd Ismael",
     "ga4_id": "G-XXXXXXXXXX",  # paste the real Measurement ID after creating GA4
     "gsc_verification": "",     # paste the Search Console HTML-tag token if not using DNS
-    "theme_color_light": "#0078d4",
-    "theme_color_dark": "#070b16",
+    "theme_color_light": "#f2f0eb",
+    "theme_color_dark": "#07080b",
 }
