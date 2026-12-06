@@ -22,7 +22,7 @@ ICONS = {
     "github":        _DEV + "github/github-original.svg",       # monochrome -> inverts in dark
     "visualstudio":  _DEV + "visualstudio/visualstudio-original.svg",
     "vscode":        _DEV + "vscode/vscode-original.svg",
-    "django":        _DEV + "django/django-plain.svg",          # monochrome -> inverts in dark
+    "django":        "img/django.svg",
     "linkedin":      _DEV + "linkedin/linkedin-original.svg",
     # Bundled locally (not on Devicon):
     "powerplatform":  "img/powerplatform.svg",
@@ -70,7 +70,7 @@ ICON_FALLBACK = {
     "ama":   "ama_local",
 }
 # Icons that are near-black and need inverting in dark mode:
-INVERT = {"github", "django", "jenkins", "githubcopilot"}
+INVERT = {"github", "jenkins", "githubcopilot"}
 
 
 CONTACT = {
